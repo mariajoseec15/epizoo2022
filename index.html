@@ -124,7 +124,7 @@
       padding: 4px 0;
       width: 100%;
       max-width: 470px;
-      margin-bottom: 36px;
+      margin-bottom: 22px;
     }
 
     .date-banner-inner {
@@ -138,11 +138,48 @@
       color: var(--gold-light);
     }
 
+    /* Bloque de Hora y Lugar acorde a la temática */
+    .event-details-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .event-time {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--gold-light);
+    }
+
+    .event-venue {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--gold-text);
+      margin-top: 2px;
+    }
+
+    .event-address {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+      opacity: 0.95;
+    }
+
     .divider-ornament {
       width: 140px;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
-      margin-bottom: 34px;
+      margin-bottom: 32px;
     }
 
     .invitation-paragraph {
@@ -361,6 +398,15 @@
         font-size: 0.96rem;
         letter-spacing: 1.2px;
       }
+      .event-time {
+        font-size: 1.05rem;
+      }
+      .event-venue {
+        font-size: 1.02rem;
+      }
+      .event-address {
+        font-size: 1.18rem;
+      }
       .invitation-paragraph {
         font-size: 1.32rem;
       }
@@ -385,7 +431,7 @@
     <h2 class="subtitle-top">FIESTA DE</h2>
     <h1 class="main-script-title">Graduación</h1>
 
-    <!-- EMBLEMA DORADO EXACTO (Birrete arriba, diploma horizontal con sello en el centro, laureles cruzados) -->
+    <!-- EMBLEMA DORADO EXACTO -->
     <div class="emblem-box">
       <svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -398,34 +444,21 @@
 
         <g fill="url(#goldGradient)">
           <!-- BIRRETE SUPERIOR -->
-          <!-- Rombo superior con ojo/botón central y ranura para el cordón -->
           <path d="M180,8 L314,56 L263,74 L263,70 L187,56 A8,8 0 1,0 185,61 L258,74 L258,76 L180,104 L46,56 Z"/>
-          
-          <!-- Base del birrete (con curva inferior en pico) -->
           <path d="M118,88 L180,111 L242,88 L250,124 C224,122 198,134 180,148 C162,134 136,122 110,124 Z"/>
-
-          <!-- Cordón y borla derecha -->
           <rect x="258" y="72" width="6" height="44"/>
           <circle cx="261" cy="121" r="6"/>
           <path d="M255,127 L267,127 L274,168 L267,162 L263,169 L261,162 L258,169 L254,162 L248,168 Z"/>
 
           <!-- DIPLOMA HORIZONTAL CENTRAL CON SELLO Y CINTAS -->
-          <!-- Rollo izquierdo -->
           <path d="M88,164 C77,164 73,178 73,192 C73,206 77,220 88,220 L152,213 C149,207 148,199 148,192 C148,185 149,177 152,171 Z M87,172 C92,172 95,181 95,192 C95,203 92,212 87,212 C82,212 79,203 79,192 C79,181 82,172 87,172 Z"/>
-
-          <!-- Rollo derecho -->
           <path d="M272,164 C283,164 287,178 287,192 C287,206 283,220 272,220 L208,213 C211,207 212,199 212,192 C212,185 211,177 208,171 Z M273,172 C278,172 281,181 281,192 C281,203 278,212 273,212 C268,212 265,203 265,192 C265,181 268,172 273,172 Z"/>
-
-          <!-- Anillo del sello central -->
           <path d="M180,166 A26,26 0 1,0 180,218 A26,26 0 1,0 180,166 Z M180,174 A18,18 0 1,1 180,210 A18,18 0 1,1 180,174 Z"/>
-
-          <!-- Cintas inferiores del sello -->
           <polygon points="158,216 174,222 162,254 154,245 142,250"/>
           <polygon points="202,216 186,222 198,254 206,245 218,250"/>
 
           <!-- CORONA DE LAURELES IZQUIERDA -->
           <path d="M52,96 C14,158 32,256 122,306 C154,324 185,335 204,342 L201,347 C181,340 150,328 118,310 C25,259 7,157 47,93 Z"/>
-          <!-- Hojas externas izquierda -->
           <path d="M47,96 C40,108 32,126 32,140 C42,130 50,112 47,96 Z"/>
           <path d="M32,125 C20,138 11,158 12,175 C23,164 31,143 32,125 Z"/>
           <path d="M24,162 C11,177 4,199 8,217 C19,204 25,181 24,162 Z"/>
@@ -433,7 +466,6 @@
           <path d="M40,239 C32,258 33,281 44,297 C50,280 48,257 40,239 Z"/>
           <path d="M64,272 C61,292 67,314 81,327 C84,309 77,288 64,272 Z"/>
           <path d="M97,298 C99,318 110,337 127,346 C125,328 113,310 97,298 Z"/>
-          <!-- Hojas internas izquierda -->
           <path d="M45,112 C56,118 66,133 67,148 C56,141 47,127 45,112 Z"/>
           <path d="M33,146 C46,150 58,164 61,179 C48,174 37,161 33,146 Z"/>
           <path d="M29,184 C43,186 58,198 63,213 C49,210 36,198 29,184 Z"/>
@@ -442,10 +474,9 @@
           <path d="M82,286 C97,279 117,282 130,292 C115,297 96,295 82,286 Z"/>
           <path d="M117,308 C132,299 152,299 167,306 C152,313 133,314 117,308 Z"/>
 
-          <!-- CORONA DE LAURELES DERECHA (SIMÉTRICA) -->
+          <!-- CORONA DE LAURELES DERECHA -->
           <g transform="translate(360, 0) scale(-1, 1)">
             <path d="M52,96 C14,158 32,256 122,306 C154,324 185,335 204,342 L201,347 C181,340 150,328 118,310 C25,259 7,157 47,93 Z"/>
-            <!-- Hojas externas derecha -->
             <path d="M47,96 C40,108 32,126 32,140 C42,130 50,112 47,96 Z"/>
             <path d="M32,125 C20,138 11,158 12,175 C23,164 31,143 32,125 Z"/>
             <path d="M24,162 C11,177 4,199 8,217 C19,204 25,181 24,162 Z"/>
@@ -453,7 +484,6 @@
             <path d="M40,239 C32,258 33,281 44,297 C50,280 48,257 40,239 Z"/>
             <path d="M64,272 C61,292 67,314 81,327 C84,309 77,288 64,272 Z"/>
             <path d="M97,298 C99,318 110,337 127,346 C125,328 113,310 97,298 Z"/>
-            <!-- Hojas internas derecha -->
             <path d="M45,112 C56,118 66,133 67,148 C56,141 47,127 45,112 Z"/>
             <path d="M33,146 C46,150 58,164 61,179 C48,174 37,161 33,146 Z"/>
             <path d="M29,184 C43,186 58,198 63,213 C49,210 36,198 29,184 Z"/>
@@ -472,6 +502,13 @@
       <div class="date-banner-inner">
         MIÉRCOLES 16 DE DICIEMBRE 2026
       </div>
+    </div>
+
+    <!-- HORA Y LUGAR DEL EVENTO -->
+    <div class="event-details-box">
+      <div class="event-time">HORA: 7:00 P. M.</div>
+      <div class="event-venue">LUGAR: TRAPICHE RESTAURANT</div>
+      <div class="event-address">Jr. Unión 943</div>
     </div>
 
     <div class="divider-ornament"></div>
