@@ -4,20 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fiesta de Graduación - Promoción 2022-I | EPIZOO UNTRM</title>
-  <!-- Fuentes de Google para replicar la tipografía clásica y cursiva -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --navy-dark: #0a142f;
-      --navy-main: #0f1d40;
-      --navy-light: #172a58;
-      --gold-light: #f6e094;
-      --gold-mid: #dfb758;
-      --gold-dark: #b38728;
-      --gold-text: #ebd07a;
+      --navy-dark: #09132c;
+      --navy-main: #0f1e45;
+      --navy-light: #162b61;
+      --gold-light: #f8e39c;
+      --gold-mid: #e2bc5b;
+      --gold-dark: #b5892a;
+      --gold-text: #edd382;
     }
 
     * {
@@ -26,228 +25,213 @@
       padding: 0;
     }
 
-    body {
-      background-color: #060c1d;
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(ellipse at 50% 18%, var(--navy-light) 0%, var(--navy-main) 50%, var(--navy-dark) 100%);
+      background-attachment: fixed;
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--gold-text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      overflow-x: hidden;
     }
 
-    /* Contenedor principal tipo tarjeta panorámica */
-    .invitation-wrapper {
-      width: 100%;
-      max-width: 1120px;
-      background: radial-gradient(circle at 25% 20%, var(--navy-light) 0%, var(--navy-main) 55%, var(--navy-dark) 100%);
-      border: 1px solid rgba(223, 183, 88, 0.35);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Efecto de destellos dorados superiores */
-    .sparkles {
-      position: absolute;
+    /* Destellos dorados en todo el ancho superior de la web */
+    .top-sparkles {
+      position: fixed;
       top: 0;
       left: 0;
-      width: 55%;
-      height: 220px;
+      width: 100%;
+      height: 260px;
       pointer-events: none;
+      z-index: 0;
       background-image: 
-        radial-gradient(1.5px 1.5px at 20px 30px, var(--gold-light), transparent),
-        radial-gradient(2px 2px at 60px 15px, var(--gold-mid), transparent),
-        radial-gradient(1px 1px at 95px 55px, #fff, transparent),
-        radial-gradient(2px 2px at 140px 25px, var(--gold-light), transparent),
-        radial-gradient(1.5px 1.5px at 190px 45px, var(--gold-mid), transparent),
-        radial-gradient(1px 1px at 240px 18px, #fff, transparent),
-        radial-gradient(2px 2px at 290px 65px, var(--gold-light), transparent),
-        radial-gradient(1.5px 1.5px at 340px 30px, var(--gold-mid), transparent),
-        radial-gradient(2px 2px at 400px 40px, var(--gold-light), transparent),
-        radial-gradient(1px 1px at 450px 15px, #fff, transparent);
-      background-size: 250px 110px;
-      opacity: 0.85;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 10%, rgba(0,0,0,0) 100%);
+        radial-gradient(1.5px 1.5px at 25px 35px, var(--gold-light), transparent),
+        radial-gradient(2px 2px at 85px 20px, var(--gold-mid), transparent),
+        radial-gradient(1px 1px at 140px 65px, #ffffff, transparent),
+        radial-gradient(2px 2px at 210px 30px, var(--gold-light), transparent),
+        radial-gradient(1.5px 1.5px at 275px 75px, var(--gold-mid), transparent),
+        radial-gradient(1px 1px at 340px 22px, #ffffff, transparent),
+        radial-gradient(2px 2px at 410px 55px, var(--gold-light), transparent);
+      background-size: 440px 140px;
+      opacity: 0.75;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 15%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 15%, rgba(0,0,0,0) 100%);
     }
 
-    /* Ondas decorativas doradas en los bordes */
-    .gold-waves-left {
-      position: absolute;
-      bottom: -15px;
-      left: -20px;
-      width: 55%;
-      height: 110px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .gold-waves-right {
-      position: absolute;
-      bottom: -10px;
-      right: -10px;
-      width: 52%;
-      height: 210px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* COLUMNA IZQUIERDA */
-    .left-panel {
-      padding: 55px 40px 65px;
+    /* Contenedor fluido sin recuadro exterior */
+    .web-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 130px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       text-align: center;
-      position: relative;
-      z-index: 2;
-      border-right: 1px solid rgba(223, 183, 88, 0.14);
     }
 
     .subtitle-top {
       font-family: 'Cinzel', serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 600;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       color: var(--gold-text);
-      margin-bottom: 2px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      margin-bottom: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
     }
 
     .main-script-title {
       font-family: 'Alex Brush', cursive;
-      font-size: 5.2rem;
+      font-size: 6rem;
       font-weight: 400;
       line-height: 1.05;
       background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 60%, var(--gold-dark) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
-      margin-bottom: 18px;
-      padding: 0 10px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+      margin-bottom: 16px;
+      padding: 0 14px;
     }
 
-    .emblem-container {
-      width: 240px;
-      margin: 5px auto 24px;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    /* Emblema central exacto (diploma con sello + birrete + laureles) */
+    .emblem-box {
+      width: 100%;
+      max-width: 340px;
+      margin: 6px auto 26px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+    }
+
+    .emblem-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .promo-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       color: var(--gold-text);
       margin-bottom: 18px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     }
 
+    /* Doble línea dorada de fecha */
     .date-banner {
-      border-top: 1px solid var(--gold-mid);
-      border-bottom: 1px solid var(--gold-mid);
+      border-top: 1.5px solid var(--gold-mid);
+      border-bottom: 1.5px solid var(--gold-mid);
       padding: 4px 0;
       width: 100%;
-      max-width: 390px;
+      max-width: 470px;
+      margin-bottom: 36px;
     }
 
     .date-banner-inner {
-      border-top: 1px solid rgba(223, 183, 88, 0.6);
-      border-bottom: 1px solid rgba(223, 183, 88, 0.6);
-      padding: 8px 12px;
+      border-top: 1px solid rgba(226, 188, 91, 0.65);
+      border-bottom: 1px solid rgba(226, 188, 91, 0.65);
+      padding: 10px 16px;
       font-family: 'Cinzel', serif;
-      font-size: 1.02rem;
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       color: var(--gold-light);
     }
 
-    /* COLUMNA DERECHA */
-    .right-panel {
-      padding: 50px 48px 65px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      z-index: 2;
+    /* Separador ornamental sutil */
+    .divider-ornament {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+      margin-bottom: 34px;
     }
 
     .invitation-paragraph {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.32rem;
+      font-size: 1.55rem;
       font-weight: 600;
-      line-height: 1.48;
+      line-height: 1.55;
       color: var(--gold-text);
-      max-width: 440px;
-      margin-bottom: 24px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      max-width: 620px;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     }
 
     .date-numbers {
       font-family: 'Cinzel', serif;
-      font-size: 2.15rem;
+      font-size: 2.4rem;
       font-weight: 500;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
       color: var(--gold-light);
-      margin-bottom: 26px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      margin-bottom: 36px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
     }
 
-    /* FORMULARIO RSVP */
-    .rsvp-form {
+    /* Sección de Formulario integrada suavemente */
+    .rsvp-section {
       width: 100%;
-      max-width: 390px;
+      max-width: 460px;
+      background: rgba(9, 19, 44, 0.55);
+      border: 1px solid rgba(226, 188, 91, 0.35);
+      border-radius: 18px;
+      padding: 32px 30px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .rsvp-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .rsvp-form {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      background: rgba(10, 20, 47, 0.65);
-      padding: 22px 24px;
-      border-radius: 14px;
-      border: 1px solid rgba(223, 183, 88, 0.35);
-      backdrop-filter: blur(4px);
+      gap: 18px;
     }
 
     .input-group {
       text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .input-group label {
       font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       color: var(--gold-light);
     }
 
     .input-group input[type="text"] {
       width: 100%;
-      padding: 10px 14px;
+      padding: 12px 16px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(223, 183, 88, 0.5);
-      border-radius: 8px;
-      color: #fff;
+      border: 1px solid rgba(226, 188, 91, 0.45);
+      border-radius: 10px;
+      color: #ffffff;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       outline: none;
-      transition: border-color 0.25s, background 0.25s;
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
     }
 
     .input-group input[type="text"]::placeholder {
-      color: rgba(235, 208, 122, 0.45);
+      color: rgba(237, 211, 130, 0.45);
     }
 
     .input-group input[type="text"]:focus {
       border-color: var(--gold-light);
-      background: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(226, 188, 91, 0.15);
     }
 
     .attendance-question {
@@ -257,18 +241,18 @@
 
     .attendance-title {
       font-family: 'Cinzel', serif;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       color: var(--gold-light);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: block;
     }
 
     .radio-options {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
 
     .radio-card {
@@ -276,42 +260,41 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 12px;
-      border: 1px solid rgba(223, 183, 88, 0.45);
-      border-radius: 8px;
+      padding: 12px 14px;
+      border: 1px solid rgba(226, 188, 91, 0.45);
+      border-radius: 10px;
       cursor: pointer;
       background: rgba(255, 255, 255, 0.04);
       transition: all 0.25s ease;
-      font-size: 1.1rem;
+      font-size: 1.18rem;
       font-weight: 600;
       color: var(--gold-text);
     }
 
     .radio-card:hover {
       border-color: var(--gold-light);
-      background: rgba(223, 183, 88, 0.12);
+      background: rgba(226, 188, 91, 0.14);
     }
 
     .radio-card input[type="radio"] {
       accent-color: var(--gold-mid);
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       cursor: pointer;
     }
 
-    /* Botón metálico dorado idéntico al de la invitación */
     .btn-gold {
-      margin-top: 8px;
-      padding: 13px 28px;
+      margin-top: 10px;
+      padding: 15px 32px;
       border-radius: 50px;
-      border: 2px solid #f9e7a1;
-      background: linear-gradient(180deg, #f5dc86 0%, #d8ae47 52%, #f1d277 100%);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-      color: #0d1a3a;
+      border: 2px solid #fae8a6;
+      background: linear-gradient(180deg, #f7df8b 0%, #d8ae47 52%, #f2d479 100%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      color: #0b1736;
       font-family: 'Cinzel', serif;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       cursor: pointer;
       transition: transform 0.2s, filter 0.2s;
       text-transform: uppercase;
@@ -327,173 +310,192 @@
       cursor: not-allowed;
     }
 
-    /* Mensaje de confirmación o error */
     .status-message {
-      margin-top: 10px;
-      font-size: 1.12rem;
+      margin-top: 12px;
+      font-size: 1.18rem;
       font-weight: 600;
-      padding: 12px;
-      border-radius: 8px;
+      padding: 13px;
+      border-radius: 10px;
       display: none;
     }
 
     .status-success {
       display: block;
-      background: rgba(34, 139, 84, 0.22);
+      background: rgba(34, 139, 84, 0.25);
       border: 1px solid #5cd697;
-      color: #b8f7d4;
+      color: #c2f9dc;
     }
 
     .status-error {
       display: block;
-      background: rgba(180, 45, 45, 0.25);
+      background: rgba(180, 45, 45, 0.28);
       border: 1px solid #ff7b7b;
-      color: #ffd1d1;
+      color: #ffd6d6;
     }
 
-    /* Diseño adaptable para celulares */
-    @media (max-width: 880px) {
-      .invitation-wrapper {
-        grid-template-columns: 1fr;
+    /* Ondas doradas fluidas en la parte inferior de toda la web */
+    .bottom-waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 600px) {
+      .web-container {
+        padding: 48px 18px 110px;
       }
-      .left-panel {
-        border-right: none;
-        border-bottom: 1px solid rgba(223, 183, 88, 0.2);
-        padding: 45px 25px 40px;
-      }
-      .right-panel {
-        padding: 38px 22px 60px;
+      .subtitle-top {
+        font-size: 1.25rem;
       }
       .main-script-title {
-        font-size: 4.3rem;
+        font-size: 4.5rem;
       }
-      .sparkles {
-        width: 100%;
+      .emblem-box {
+        max-width: 285px;
       }
-      .gold-waves-left {
-        display: none;
+      .promo-title {
+        font-size: 1.25rem;
       }
-      .gold-waves-right {
-        width: 75%;
-        height: 150px;
+      .date-banner-inner {
+        font-size: 0.96rem;
+        letter-spacing: 1.2px;
+      }
+      .invitation-paragraph {
+        font-size: 1.32rem;
+      }
+      .date-numbers {
+        font-size: 1.95rem;
+        letter-spacing: 3px;
+      }
+      .rsvp-section {
+        padding: 24px 20px;
+      }
+      .radio-options {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="invitation-wrapper">
-    <!-- Destellos superiores -->
-    <div class="sparkles"></div>
+  <!-- Destellos dorados ambientales -->
+  <div class="top-sparkles"></div>
 
-    <!-- Ondas doradas inferiores izquierda -->
-    <svg class="gold-waves-left" viewBox="0 0 500 120" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="goldWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#b38728" />
-          <stop offset="50%" stop-color="#f6e094" />
-          <stop offset="100%" stop-color="#dfb758" />
-        </linearGradient>
-      </defs>
-      <path d="M-10,45 Q180,55 460,125" fill="none" stroke="url(#goldWaveGrad)" stroke-width="5" opacity="0.85"/>
-      <path d="M-10,62 Q170,70 420,125" fill="none" stroke="url(#goldWaveGrad)" stroke-width="2.5" opacity="0.7"/>
-      <path d="M-10,78 Q150,85 370,125" fill="none" stroke="url(#goldWaveGrad)" stroke-width="4" opacity="0.9"/>
-    </svg>
+  <!-- Contenido principal fluido a pantalla completa -->
+  <main class="web-container">
+    <h2 class="subtitle-top">FIESTA DE</h2>
+    <h1 class="main-script-title">Graduación</h1>
 
-    <!-- Ondas doradas inferiores derecha -->
-    <svg class="gold-waves-right" viewBox="0 0 500 220" preserveAspectRatio="none">
-      <path d="M10,15 Q160,145 510,205" fill="none" stroke="url(#goldWaveGrad)" stroke-width="8" opacity="0.85"/>
-      <path d="M5,42 Q150,165 510,218" fill="none" stroke="url(#goldWaveGrad)" stroke-width="3.5" opacity="0.75"/>
-      <path d="M0,70 Q135,180 460,225" fill="none" stroke="url(#goldWaveGrad)" stroke-width="6" opacity="0.9"/>
-    </svg>
+    <!-- Emblema fiel al diseño original: Diploma con sello y cintas + Birrete + Laureles -->
+    <div class="emblem-box">
+      <svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldEmblem" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8e39c"/>
+            <stop offset="55%" stop-color="#e2bc5b"/>
+            <stop offset="100%" stop-color="#b5892a"/>
+          </linearGradient>
+        </defs>
 
-    <!-- PANEL IZQUIERDO -->
-    <section class="left-panel">
-      <h2 class="subtitle-top">FIESTA DE</h2>
-      <h1 class="main-script-title">Graduación</h1>
+        <!-- DIPLOMA ENROLLADO CON SELLO Y CINTAS (IZQUIERDA) -->
+        <g transform="translate(88, 42) rotate(-32)" fill="url(#goldEmblem)" stroke="#0f1e45" stroke-width="1.8" stroke-linejoin="round">
+          <!-- Cuerpo del pergamino -->
+          <path d="M12,6 L96,6 C104,6 108,16 108,24 C108,32 104,40 96,40 L12,40 C4,40 0,32 0,24 C0,16 4,6 12,6 Z" />
+          <!-- Espiral izquierda del rollo -->
+          <ellipse cx="12" cy="23" rx="8" ry="17" fill="#e2bc5b" />
+          <path d="M12,13 C16,13 17,23 12,28 C9,30 7,25 9,20 C10,17 13,17 13,21" fill="none" stroke="#0f1e45" stroke-width="2" stroke-linecap="round"/>
+          <!-- Cintas colgantes debajo del sello -->
+          <polygon points="50,36 42,66 51,60 57,67 60,36" />
+          <polygon points="62,36 66,65 73,59 81,64 71,36" />
+          <!-- Cinta alrededor del rollo -->
+          <rect x="53" y="5" width="12" height="36" rx="2" />
+          <!-- Sello circular central -->
+          <circle cx="59" cy="24" r="11" fill="#f8e39c" />
+          <circle cx="59" cy="24" r="6.5" fill="none" stroke="#0f1e45" stroke-width="1.8" />
+        </g>
 
-      <!-- Emblema de birrete, diploma y laureles dorados -->
-      <div class="emblem-container">
-        <svg viewBox="0 0 260 175" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="emblemGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f6e094"/>
-              <stop offset="55%" stop-color="#dfb758"/>
-              <stop offset="100%" stop-color="#b38728"/>
-            </linearGradient>
-          </defs>
-          
-          <!-- Diploma enrollado (izquierda) -->
-          <g transform="translate(72, 28) rotate(-28)" fill="url(#emblemGold)">
-            <rect x="0" y="10" width="68" height="22" rx="4" />
-            <ellipse cx="3" cy="21" rx="4" ry="11" fill="#b38728"/>
-            <ellipse cx="66" cy="21" rx="4" ry="11" fill="#f6e094"/>
-            <!-- Cinta del diploma -->
-            <rect x="29" y="8" width="9" height="26" fill="#0f1d40" opacity="0.35"/>
-            <path d="M31,32 L25,48 L33,43 L40,49 L36,32 Z" />
-          </g>
+        <!-- BIRRETE DE GRADUACIÓN CON BORLA (DERECHA) -->
+        <g transform="translate(178, 18) rotate(14)" fill="url(#goldEmblem)" stroke="#0f1e45" stroke-width="1.8" stroke-linejoin="round">
+          <!-- Base/casquete del birrete -->
+          <path d="M26,38 L26,62 C26,71 96,71 96,62 L96,38 L61,53 Z" />
+          <!-- Tablero superior (rombo) -->
+          <polygon points="61,2 122,26 61,50 0,26" />
+          <!-- Botón superior y cordón de la borla -->
+          <circle cx="61" cy="26" r="3.5" fill="#0f1e45" />
+          <path d="M61,26 L104,40 L104,70" fill="none" stroke="#0f1e45" stroke-width="4" stroke-linecap="round" />
+          <path d="M61,26 L104,40 L104,70" fill="none" stroke="#f8e39c" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Fleco de la borla -->
+          <path d="M104,69 L99,83 L109,83 Z" fill="#f8e39c" />
+        </g>
 
-          <!-- Birrete (derecha) -->
-          <g transform="translate(132, 16) rotate(16)" fill="url(#emblemGold)">
-            <polygon points="42,0 84,18 42,36 0,18" />
-            <path d="M18,27 L18,44 C18,50 66,50 66,44 L66,27 L42,38 Z" />
-            <!-- Borla -->
-            <path d="M42,18 L74,28 L74,47" fill="none" stroke="#f6e094" stroke-width="2.5"/>
-            <circle cx="74" cy="49" r="3.5" fill="#f6e094"/>
-          </g>
+        <!-- RAMA DE LAUREL IZQUIERDA -->
+        <g fill="url(#goldEmblem)">
+          <!-- Tallo curvo -->
+          <path d="M196,214 C112,202 44,148 32,68" fill="none" stroke="url(#goldEmblem)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Hojas exteriores -->
+          <ellipse cx="31" cy="60" rx="6.5" ry="15" transform="rotate(-12 31 60)"/>
+          <ellipse cx="22" cy="86" rx="6.5" ry="15" transform="rotate(-35 22 86)"/>
+          <ellipse cx="28" cy="116" rx="6.5" ry="15" transform="rotate(-48 28 116)"/>
+          <ellipse cx="43" cy="144" rx="6.5" ry="15" transform="rotate(-58 43 144)"/>
+          <ellipse cx="66" cy="169" rx="6.5" ry="15" transform="rotate(-68 66 169)"/>
+          <ellipse cx="96" cy="190" rx="6.5" ry="15" transform="rotate(-76 96 190)"/>
+          <ellipse cx="130" cy="204" rx="6.5" ry="14" transform="rotate(-84 130 204)"/>
+          <!-- Hojas interiores -->
+          <ellipse cx="47" cy="81" rx="6" ry="14" transform="rotate(22 47 81)"/>
+          <ellipse cx="55" cy="109" rx="6" ry="14" transform="rotate(14 55 109)"/>
+          <ellipse cx="70" cy="135" rx="6" ry="14" transform="rotate(5 70 135)"/>
+          <ellipse cx="91" cy="158" rx="6" ry="14" transform="rotate(-4 91 158)"/>
+          <ellipse cx="118" cy="177" rx="6" ry="14" transform="rotate(-12 118 177)"/>
+          <ellipse cx="148" cy="191" rx="6" ry="13" transform="rotate(-20 148 191)"/>
+        </g>
 
-          <!-- Ramas de laurel izquierda -->
-          <g fill="url(#emblemGold)">
-            <path d="M128,162 C75,152 38,112 34,58" fill="none" stroke="url(#emblemGold)" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="34" cy="54" rx="5" ry="11" transform="rotate(-15 34 54)"/>
-            <ellipse cx="26" cy="74" rx="5" ry="11" transform="rotate(-40 26 74)"/>
-            <ellipse cx="44" cy="70" rx="5" ry="10" transform="rotate(20 44 70)"/>
-            <ellipse cx="31" cy="96" rx="5" ry="11" transform="rotate(-50 31 96)"/>
-            <ellipse cx="52" cy="90" rx="5" ry="10" transform="rotate(15 52 90)"/>
-            <ellipse cx="44" cy="118" rx="5" ry="11" transform="rotate(-60 44 118)"/>
-            <ellipse cx="64" cy="109" rx="5" ry="10" transform="rotate(10 64 109)"/>
-            <ellipse cx="63" cy="136" rx="5" ry="11" transform="rotate(-68 63 136)"/>
-            <ellipse cx="81" cy="126" rx="5" ry="10" transform="rotate(5 81 126)"/>
-            <ellipse cx="86" cy="150" rx="5" ry="11" transform="rotate(-75 86 150)"/>
-            <ellipse cx="102" cy="139" rx="5" ry="10" transform="rotate(-5 102 139)"/>
-          </g>
+        <!-- RAMA DE LAUREL DERECHA (ESPEJO ENTRELAZADO) -->
+        <g fill="url(#goldEmblem)" transform="translate(360, 0) scale(-1, 1)">
+          <!-- Tallo curvo -->
+          <path d="M196,214 C112,202 44,148 32,68" fill="none" stroke="url(#goldEmblem)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Hojas exteriores -->
+          <ellipse cx="31" cy="60" rx="6.5" ry="15" transform="rotate(-12 31 60)"/>
+          <ellipse cx="22" cy="86" rx="6.5" ry="15" transform="rotate(-35 22 86)"/>
+          <ellipse cx="28" cy="116" rx="6.5" ry="15" transform="rotate(-48 28 116)"/>
+          <ellipse cx="43" cy="144" rx="6.5" ry="15" transform="rotate(-58 43 144)"/>
+          <ellipse cx="66" cy="169" rx="6.5" ry="15" transform="rotate(-68 66 169)"/>
+          <ellipse cx="96" cy="190" rx="6.5" ry="15" transform="rotate(-76 96 190)"/>
+          <ellipse cx="130" cy="204" rx="6.5" ry="14" transform="rotate(-84 130 204)"/>
+          <!-- Hojas interiores -->
+          <ellipse cx="47" cy="81" rx="6" ry="14" transform="rotate(22 47 81)"/>
+          <ellipse cx="55" cy="109" rx="6" ry="14" transform="rotate(14 55 109)"/>
+          <ellipse cx="70" cy="135" rx="6" ry="14" transform="rotate(5 70 135)"/>
+          <ellipse cx="91" cy="158" rx="6" ry="14" transform="rotate(-4 91 158)"/>
+          <ellipse cx="118" cy="177" rx="6" ry="14" transform="rotate(-12 118 177)"/>
+          <ellipse cx="148" cy="191" rx="6" ry="13" transform="rotate(-20 148 191)"/>
+        </g>
+      </svg>
+    </div>
 
-          <!-- Ramas de laurel derecha (espejo) -->
-          <g fill="url(#emblemGold)" transform="translate(260, 0) scale(-1, 1)">
-            <path d="M128,162 C75,152 38,112 34,58" fill="none" stroke="url(#emblemGold)" stroke-width="3" stroke-linecap="round"/>
-            <ellipse cx="34" cy="54" rx="5" ry="11" transform="rotate(-15 34 54)"/>
-            <ellipse cx="26" cy="74" rx="5" ry="11" transform="rotate(-40 26 74)"/>
-            <ellipse cx="44" cy="70" rx="5" ry="10" transform="rotate(20 44 70)"/>
-            <ellipse cx="31" cy="96" rx="5" ry="11" transform="rotate(-50 31 96)"/>
-            <ellipse cx="52" cy="90" rx="5" ry="10" transform="rotate(15 52 90)"/>
-            <ellipse cx="44" cy="118" rx="5" ry="11" transform="rotate(-60 44 118)"/>
-            <ellipse cx="64" cy="109" rx="5" ry="10" transform="rotate(10 64 109)"/>
-            <ellipse cx="63" cy="136" rx="5" ry="11" transform="rotate(-68 63 136)"/>
-            <ellipse cx="81" cy="126" rx="5" ry="10" transform="rotate(5 81 126)"/>
-            <ellipse cx="86" cy="150" rx="5" ry="11" transform="rotate(-75 86 150)"/>
-            <ellipse cx="102" cy="139" rx="5" ry="10" transform="rotate(-5 102 139)"/>
-          </g>
-        </svg>
+    <h3 class="promo-title">PROMOCIÓN 2022–I</h3>
+
+    <div class="date-banner">
+      <div class="date-banner-inner">
+        MIÉRCOLES 16 DE DICIEMBRE 2026
       </div>
+    </div>
 
-      <h3 class="promo-title">PROMOCIÓN 2022–I</h3>
+    <div class="divider-ornament"></div>
 
-      <div class="date-banner">
-        <div class="date-banner-inner">
-          MIÉRCOLES 16 DE DICIEMBRE 2026
-        </div>
-      </div>
-    </section>
+    <p class="invitation-paragraph">
+      La Promoción 2022–I de la Escuela Profesional de Ingeniería Zootecnista de la Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas tiene el agrado de invitarlo a nuestra fiesta de graduación.
+    </p>
 
-    <!-- PANEL DERECHO -->
-    <section class="right-panel">
-      <p class="invitation-paragraph">
-        La Promoción 2022–I de la Escuela Profesional de Ingeniería Zootecnista de la Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas tiene el agrado de invitarlo a nuestra fiesta de graduación.
-      </p>
+    <div class="date-numbers">16 / 12 / 2026</div>
 
-      <div class="date-numbers">16 / 12 / 2026</div>
-
-      <!-- FORMULARIO DE CONFIRMACIÓN -->
+    <!-- Formulario de confirmación -->
+    <section class="rsvp-section">
+      <h4 class="rsvp-heading">Confirmación de Asistencia</h4>
       <form id="rsvpForm" class="rsvp-form">
         <div class="input-group">
           <label for="nombre">Nombre</label>
@@ -528,9 +530,23 @@
     </section>
   </main>
 
+  <!-- Ondas doradas fluidas en el pie de página -->
+  <svg class="bottom-waves" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="footerGoldWave" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#b5892a" />
+        <stop offset="50%" stop-color="#f8e39c" />
+        <stop offset="100%" stop-color="#e2bc5b" />
+      </linearGradient>
+    </defs>
+    <path d="M-20,65 Q360,25 740,85 T1460,45" fill="none" stroke="url(#footerGoldWave)" stroke-width="4.5" opacity="0.7"/>
+    <path d="M-20,85 Q420,45 820,100 T1460,70" fill="none" stroke="url(#footerGoldWave)" stroke-width="2.5" opacity="0.55"/>
+    <path d="M-20,102 Q320,75 760,112 T1460,92" fill="none" stroke="url(#footerGoldWave)" stroke-width="5" opacity="0.85"/>
+  </svg>
+
   <script>
     // REEMPLAZA ESTA URL CON LA QUE OBTUVISTE DE GOOGLE APPS SCRIPT
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwesM6RtyGxXqdcC4rsB43XHmOVzDJUn6W0GA5qy4aoyWHNxUdm6TEE1N-PySl3rNvL/exec";
+    const GOOGLE_SCRIPT_URL = "PEGA_AQUI_TU_URL_DE_GOOGLE_SCRIPT";
 
     const form = document.getElementById("rsvpForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -559,7 +575,7 @@
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors", // Necesario para evitar bloqueos CORS con Google Apps Script
+          mode: "no-cors",
           headers: {
             "Content-Type": "application/json"
           },
