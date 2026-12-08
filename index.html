@@ -90,15 +90,15 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       padding: 0 14px;
     }
 
-    /* Emblema central limpio: Birrete arriba al centro + Dos diplomas con cinta y sello + Corona de laureles */
+    /* Emblema central dorado */
     .emblem-box {
       width: 100%;
-      max-width: 360px;
-      margin: 4px auto 24px;
+      max-width: 290px;
+      margin: 6px auto 26px;
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
     }
 
@@ -352,7 +352,7 @@
         font-size: 4.5rem;
       }
       .emblem-box {
-        max-width: 300px;
+        max-width: 245px;
       }
       .promo-title {
         font-size: 1.25rem;
@@ -385,104 +385,83 @@
     <h2 class="subtitle-top">FIESTA DE</h2>
     <h1 class="main-script-title">Graduación</h1>
 
-    <!-- EMBLEMA CORREGIDO: Birrete central protagonista + Dos diplomas cruzados + Corona de laureles -->
+    <!-- EMBLEMA DORADO EXACTO (Birrete arriba, diploma horizontal con sello en el centro, laureles cruzados) -->
     <div class="emblem-box">
-      <svg viewBox="0 0 400 245" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="goldMain" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#faeaad"/>
             <stop offset="50%" stop-color="#e2bc5b"/>
             <stop offset="100%" stop-color="#b5892a"/>
           </linearGradient>
-          <linearGradient id="goldShade" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#d4aa46"/>
-            <stop offset="100%" stop-color="#9e741e"/>
-          </linearGradient>
         </defs>
 
-        <!-- 1. BIRRETE CENTRAL PROTAGONISTA (ARRIBA) -->
-        <g transform="translate(128, 12)">
-          <!-- Casquete inferior del birrete -->
-          <path d="M34,46 L34,72 C34,82 110,82 110,72 L110,46 L72,62 Z" fill="url(#goldShade)" />
-          <!-- Rombo superior del birrete -->
-          <polygon points="72,4 144,32 72,60 0,32" fill="url(#goldMain)" />
-          <!-- Botón central y cordón de la borla -->
-          <circle cx="72" cy="32" r="4" fill="#9e741e" />
-          <path d="M72,32 L124,48 L124,78" fill="none" stroke="#faeaad" stroke-width="3" stroke-linecap="round" />
-          <!-- Fleco dorado de la borla -->
-          <path d="M124,76 L118,94 L130,94 Z" fill="#faeaad" />
-        </g>
+        <g fill="url(#goldGradient)">
+          <!-- BIRRETE SUPERIOR -->
+          <!-- Rombo superior con ojo/botón central y ranura para el cordón -->
+          <path d="M180,8 L314,56 L263,74 L263,70 L187,56 A8,8 0 1,0 185,61 L258,74 L258,76 L180,104 L46,56 Z"/>
+          
+          <!-- Base del birrete (con curva inferior en pico) -->
+          <path d="M118,88 L180,111 L242,88 L250,124 C224,122 198,134 180,148 C162,134 136,122 110,124 Z"/>
 
-        <!-- 2. DIPLOMA IZQUIERDO (CON CINTA Y SELLO) -->
-        <g transform="translate(88, 118) rotate(-22)">
-          <!-- Pergamino -->
-          <rect x="0" y="0" width="96" height="26" rx="13" fill="url(#goldMain)" />
-          <!-- Boca enrollada izquierda -->
-          <ellipse cx="11" cy="13" rx="7" ry="13" fill="url(#goldShade)" />
-          <ellipse cx="11" cy="13" rx="3.5" ry="7" fill="#0f1e45" />
-          <!-- Cintas colgantes -->
-          <polygon points="42,24 34,48 43,43 49,49 51,24" fill="url(#goldShade)" />
-          <polygon points="52,24 55,48 62,43 69,48 60,24" fill="url(#goldShade)" />
-          <!-- Banda y sello redondo -->
-          <rect x="45" y="-1" width="11" height="28" rx="2" fill="url(#goldShade)" />
-          <circle cx="50.5" cy="13" r="9.5" fill="#faeaad" />
-          <circle cx="50.5" cy="13" r="5.5" fill="none" stroke="#9e741e" stroke-width="1.8" />
-        </g>
+          <!-- Cordón y borla derecha -->
+          <rect x="258" y="72" width="6" height="44"/>
+          <circle cx="261" cy="121" r="6"/>
+          <path d="M255,127 L267,127 L274,168 L267,162 L263,169 L261,162 L258,169 L254,162 L248,168 Z"/>
 
-        <!-- 3. DIPLOMA DERECHO (SIMÉTRICO CON CINTA Y SELLO) -->
-        <g transform="translate(222, 84) rotate(22)">
-          <!-- Pergamino -->
-          <rect x="0" y="0" width="96" height="26" rx="13" fill="url(#goldMain)" />
-          <!-- Boca enrollada derecha -->
-          <ellipse cx="85" cy="13" rx="7" ry="13" fill="url(#goldShade)" />
-          <ellipse cx="85" cy="13" rx="3.5" ry="7" fill="#0f1e45" />
-          <!-- Cintas colgantes -->
-          <polygon points="36,24 28,48 37,43 43,49 45,24" fill="url(#goldShade)" />
-          <polygon points="46,24 49,48 56,43 63,48 54,24" fill="url(#goldShade)" />
-          <!-- Banda y sello redondo -->
-          <rect x="40" y="-1" width="11" height="28" rx="2" fill="url(#goldShade)" />
-          <circle cx="45.5" cy="13" r="9.5" fill="#faeaad" />
-          <circle cx="45.5" cy="13" r="5.5" fill="none" stroke="#9e741e" stroke-width="1.8" />
-        </g>
+          <!-- DIPLOMA HORIZONTAL CENTRAL CON SELLO Y CINTAS -->
+          <!-- Rollo izquierdo -->
+          <path d="M88,164 C77,164 73,178 73,192 C73,206 77,220 88,220 L152,213 C149,207 148,199 148,192 C148,185 149,177 152,171 Z M87,172 C92,172 95,181 95,192 C95,203 92,212 87,212 C82,212 79,203 79,192 C79,181 82,172 87,172 Z"/>
 
-        <!-- 4. CORONA DE LAURELES IZQUIERDA -->
-        <g fill="url(#goldMain)">
-          <path d="M216,232 C122,220 46,162 32,74" fill="none" stroke="url(#goldMain)" stroke-width="4" stroke-linecap="round"/>
-          <!-- Hojas exteriores -->
-          <ellipse cx="31" cy="66" rx="6.5" ry="15" transform="rotate(-12 31 66)"/>
-          <ellipse cx="22" cy="94" rx="6.5" ry="15" transform="rotate(-34 22 94)"/>
-          <ellipse cx="29" cy="126" rx="6.5" ry="15" transform="rotate(-48 29 126)"/>
-          <ellipse cx="45" cy="156" rx="6.5" ry="15" transform="rotate(-58 45 156)"/>
-          <ellipse cx="70" cy="183" rx="6.5" ry="15" transform="rotate(-68 70 183)"/>
-          <ellipse cx="102" cy="205" rx="6.5" ry="15" transform="rotate(-76 102 205)"/>
-          <ellipse cx="139" cy="221" rx="6.5" ry="14" transform="rotate(-84 139 221)"/>
-          <!-- Hojas interiores -->
-          <ellipse cx="48" cy="88" rx="6" ry="14" transform="rotate(22 48 88)"/>
-          <ellipse cx="57" cy="118" rx="6" ry="14" transform="rotate(14 57 118)"/>
-          <ellipse cx="73" cy="146" rx="6" ry="14" transform="rotate(5 73 146)"/>
-          <ellipse cx="96" cy="171" rx="6" ry="14" transform="rotate(-4 96 171)"/>
-          <ellipse cx="125" cy="192" rx="6" ry="14" transform="rotate(-12 125 192)"/>
-          <ellipse cx="158" cy="208" rx="6" ry="13" transform="rotate(-20 158 208)"/>
-        </g>
+          <!-- Rollo derecho -->
+          <path d="M272,164 C283,164 287,178 287,192 C287,206 283,220 272,220 L208,213 C211,207 212,199 212,192 C212,185 211,177 208,171 Z M273,172 C278,172 281,181 281,192 C281,203 278,212 273,212 C268,212 265,203 265,192 C265,181 268,172 273,172 Z"/>
 
-        <!-- 5. CORONA DE LAURELES DERECHA (ESPEJO) -->
-        <g fill="url(#goldMain)" transform="translate(400, 0) scale(-1, 1)">
-          <path d="M216,232 C122,220 46,162 32,74" fill="none" stroke="url(#goldMain)" stroke-width="4" stroke-linecap="round"/>
-          <!-- Hojas exteriores -->
-          <ellipse cx="31" cy="66" rx="6.5" ry="15" transform="rotate(-12 31 66)"/>
-          <ellipse cx="22" cy="94" rx="6.5" ry="15" transform="rotate(-34 22 94)"/>
-          <ellipse cx="29" cy="126" rx="6.5" ry="15" transform="rotate(-48 29 126)"/>
-          <ellipse cx="45" cy="156" rx="6.5" ry="15" transform="rotate(-58 45 156)"/>
-          <ellipse cx="70" cy="183" rx="6.5" ry="15" transform="rotate(-68 70 183)"/>
-          <ellipse cx="102" cy="205" rx="6.5" ry="15" transform="rotate(-76 102 205)"/>
-          <ellipse cx="139" cy="221" rx="6.5" ry="14" transform="rotate(-84 139 221)"/>
-          <!-- Hojas interiores -->
-          <ellipse cx="48" cy="88" rx="6" ry="14" transform="rotate(22 48 88)"/>
-          <ellipse cx="57" cy="118" rx="6" ry="14" transform="rotate(14 57 118)"/>
-          <ellipse cx="73" cy="146" rx="6" ry="14" transform="rotate(5 73 146)"/>
-          <ellipse cx="96" cy="171" rx="6" ry="14" transform="rotate(-4 96 171)"/>
-          <ellipse cx="125" cy="192" rx="6" ry="14" transform="rotate(-12 125 192)"/>
-          <ellipse cx="158" cy="208" rx="6" ry="13" transform="rotate(-20 158 208)"/>
+          <!-- Anillo del sello central -->
+          <path d="M180,166 A26,26 0 1,0 180,218 A26,26 0 1,0 180,166 Z M180,174 A18,18 0 1,1 180,210 A18,18 0 1,1 180,174 Z"/>
+
+          <!-- Cintas inferiores del sello -->
+          <polygon points="158,216 174,222 162,254 154,245 142,250"/>
+          <polygon points="202,216 186,222 198,254 206,245 218,250"/>
+
+          <!-- CORONA DE LAURELES IZQUIERDA -->
+          <path d="M52,96 C14,158 32,256 122,306 C154,324 185,335 204,342 L201,347 C181,340 150,328 118,310 C25,259 7,157 47,93 Z"/>
+          <!-- Hojas externas izquierda -->
+          <path d="M47,96 C40,108 32,126 32,140 C42,130 50,112 47,96 Z"/>
+          <path d="M32,125 C20,138 11,158 12,175 C23,164 31,143 32,125 Z"/>
+          <path d="M24,162 C11,177 4,199 8,217 C19,204 25,181 24,162 Z"/>
+          <path d="M26,201 C15,218 12,241 19,259 C28,244 30,220 26,201 Z"/>
+          <path d="M40,239 C32,258 33,281 44,297 C50,280 48,257 40,239 Z"/>
+          <path d="M64,272 C61,292 67,314 81,327 C84,309 77,288 64,272 Z"/>
+          <path d="M97,298 C99,318 110,337 127,346 C125,328 113,310 97,298 Z"/>
+          <!-- Hojas internas izquierda -->
+          <path d="M45,112 C56,118 66,133 67,148 C56,141 47,127 45,112 Z"/>
+          <path d="M33,146 C46,150 58,164 61,179 C48,174 37,161 33,146 Z"/>
+          <path d="M29,184 C43,186 58,198 63,213 C49,210 36,198 29,184 Z"/>
+          <path d="M36,222 C51,221 68,231 76,245 C61,244 45,235 36,222 Z"/>
+          <path d="M54,257 C69,253 88,260 99,272 C84,274 66,268 54,257 Z"/>
+          <path d="M82,286 C97,279 117,282 130,292 C115,297 96,295 82,286 Z"/>
+          <path d="M117,308 C132,299 152,299 167,306 C152,313 133,314 117,308 Z"/>
+
+          <!-- CORONA DE LAURELES DERECHA (SIMÉTRICA) -->
+          <g transform="translate(360, 0) scale(-1, 1)">
+            <path d="M52,96 C14,158 32,256 122,306 C154,324 185,335 204,342 L201,347 C181,340 150,328 118,310 C25,259 7,157 47,93 Z"/>
+            <!-- Hojas externas derecha -->
+            <path d="M47,96 C40,108 32,126 32,140 C42,130 50,112 47,96 Z"/>
+            <path d="M32,125 C20,138 11,158 12,175 C23,164 31,143 32,125 Z"/>
+            <path d="M24,162 C11,177 4,199 8,217 C19,204 25,181 24,162 Z"/>
+            <path d="M26,201 C15,218 12,241 19,259 C28,244 30,220 26,201 Z"/>
+            <path d="M40,239 C32,258 33,281 44,297 C50,280 48,257 40,239 Z"/>
+            <path d="M64,272 C61,292 67,314 81,327 C84,309 77,288 64,272 Z"/>
+            <path d="M97,298 C99,318 110,337 127,346 C125,328 113,310 97,298 Z"/>
+            <!-- Hojas internas derecha -->
+            <path d="M45,112 C56,118 66,133 67,148 C56,141 47,127 45,112 Z"/>
+            <path d="M33,146 C46,150 58,164 61,179 C48,174 37,161 33,146 Z"/>
+            <path d="M29,184 C43,186 58,198 63,213 C49,210 36,198 29,184 Z"/>
+            <path d="M36,222 C51,221 68,231 76,245 C61,244 45,235 36,222 Z"/>
+            <path d="M54,257 C69,253 88,260 99,272 C84,274 66,268 54,257 Z"/>
+            <path d="M82,286 C97,279 117,282 130,292 C115,297 96,295 82,286 Z"/>
+            <path d="M117,308 C132,299 152,299 167,306 C152,313 133,314 117,308 Z"/>
+          </g>
         </g>
       </svg>
     </div>
